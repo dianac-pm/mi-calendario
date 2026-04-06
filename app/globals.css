@@ -1,26 +1,158 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ── Fuentes ── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-baloo: var(--font-baloo);
+  --font-nunito: var(--font-nunito);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ── Variables de color ── */
+:root {
+  --accent: #4caf7d;
+  --bg: #faf7f2;
+  --card: #ffffff;
+  --border: #ede8e0;
+}
+
+.font-baloo  { font-family: var(--font-baloo), sans-serif; }
+.font-nunito { font-family: var(--font-nunito), sans-serif; }
+
+/* ═══════════════════════════════════════════
+   IMPRESIÓN  —  A4 landscape  297×210mm
+   Márgenes 10mm → área útil  277×190mm
+   ═══════════════════════════════════════════ */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    box-sizing: border-box !important;
+  }
+
+  html, body {
+    width: 277mm !important;
+    height: 190mm !important;
+    overflow: hidden !important;
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print { display: none !important; }
+
+  /* main ocupa toda la página */
+  main {
+    width: 277mm !important;
+    height: 190mm !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  /* Wrapper de la vista activa */
+  .print-view {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 277mm !important;
+    height: 190mm !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+  }
+
+  /* ─── VISTA MENSUAL ───────────────────────
+     Encabezado ~10mm · grid ~180mm
+     7 filas (1 header + 6 semanas) → ~25mm c/u */
+  .monthly-wrapper {
+    width: 277mm !important;
+    height: 190mm !important;
+    overflow: hidden !important;
+    padding: 3mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .monthly-grid-cell {
+    height: 25mm !important;
+    min-height: unset !important;
+    overflow: hidden !important;
+  }
+
+  /* ─── VISTA ANUAL ─────────────────────────
+     Área útil 277×190mm. El grid ya usa
+     grid-template-rows:repeat(4,1fr) en pantalla;
+     solo necesitamos fijar las dimensiones del wrapper. */
+  .annual-wrapper {
+    width: 277mm !important;
+    height: 190mm !important;
+    overflow: hidden !important;
+    padding: 3mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .annual-print-grid {
+    flex: 1 !important;
+    min-height: 0 !important;
+    gap: 2mm !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    grid-template-rows: repeat(3, 1fr) !important;
+  }
+
+  .annual-card {
+    min-height: 0 !important;
+  }
+
+  .annual-textarea {
+    min-height: 0 !important;
+    font-size: 8pt !important;
+  }
+
+  /* ─── VISTA SEMANAL ───────────────────────
+     Encabezado ~10mm · day-header ~12mm
+     Columnas libres: ~165mm */
+  .weekly-wrapper {
+    width: 277mm !important;
+    height: 190mm !important;
+    overflow: hidden !important;
+    padding: 3mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .weekly-wrapper > div:first-child {   /* título + nav */
+    height: 10mm !important;
+    flex-shrink: 0 !important;
+    overflow: hidden !important;
+    margin-bottom: 2mm !important;
+  }
+
+  .weekly-free-grid {
+    /* 190 - 6mm padding - 10mm título - 2mm gap = 172mm */
+    height: 172mm !important;
+    flex: none !important;
+    overflow: hidden !important;
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr) !important;
+  }
+
+  .weekly-free-col {
+    height: 100% !important;
+    min-height: unset !important;
+    overflow: hidden !important;
+  }
+
+  .weekly-time-grid {
+    height: 172mm !important;
+    flex: none !important;
+    overflow: hidden !important;
+  }
+
+  .no-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
