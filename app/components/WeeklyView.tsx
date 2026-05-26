@@ -200,20 +200,20 @@ export default function WeeklyView({
   return (
     <div className="flex-1 p-4 overflow-auto flex flex-col weekly-wrapper">
       {/* Encabezado */}
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-3">
-          <span className="text-2xl">{character}</span>
-          <h2 className="font-baloo font-extrabold text-2xl" style={{ color: ink(accentColor) }}>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+        <div className="flex items-center gap-2">
+          <span className="text-xl sm:text-2xl">{character}</span>
+          <h2 className="font-baloo font-extrabold text-xl sm:text-2xl" style={{ color: ink(accentColor) }}>
             Semana {weekNumber}
           </h2>
-          <span className="text-sm text-gray-400">
+          <span className="text-xs sm:text-sm text-gray-400">
             {days[0].getDate()}/{days[0].getMonth() + 1} –{" "}
             {days[6].getDate()}/{days[6].getMonth() + 1}/{days[6].getFullYear()}
           </span>
         </div>
-        <div className="flex items-center gap-3 no-print">
+        <div className="flex flex-wrap items-center gap-2 no-print">
           {/* Interval pills */}
-          <div className="flex gap-1">
+          <div className="flex flex-wrap gap-1">
             {(["free", "60", "30", "15"] as const).map((iv) => {
               const labels = { free: "Libre", "60": "60 min", "30": "30 min", "15": "15 min" };
               const isActive = weekInterval === iv;
@@ -278,7 +278,7 @@ export default function WeeklyView({
 
       {/* ── Modo libre ── */}
       {weekInterval === "free" && (
-        <div className="grid grid-cols-7 rounded-2xl overflow-hidden border flex-1 weekly-free-grid" style={{ borderColor: border }}>
+        <div className="grid grid-cols-7 rounded-2xl overflow-hidden border flex-1 weekly-free-grid min-w-[500px]" style={{ borderColor: border }}>
           {days.map((d, i) => {
             const y = d.getFullYear(), mo = d.getMonth(), day = d.getDate();
             const cell = getWeekFreeCell(y, mo, day);
@@ -316,7 +316,7 @@ export default function WeeklyView({
 
       {/* ── Modos con tiempo ── */}
       {weekInterval !== "free" && (
-        <div className="rounded-2xl overflow-hidden border flex-1 weekly-time-grid" style={{ borderColor: border }}>
+        <div className="rounded-2xl overflow-hidden border flex-1 weekly-time-grid min-w-[500px]" style={{ borderColor: border }}>
           {/* Header días */}
           <div className="flex">
             <div

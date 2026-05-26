@@ -19,9 +19,15 @@ export default function Home() {
   const [showGuide, setShowGuide] = useState(false);
   const [showPrintPreview, setShowPrintPreview] = useState(false);
   const [activeSticker, setActiveSticker] = useState<string | null>(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   function handleStickerClick(sticker: string) {
     setActiveSticker((prev) => (prev === sticker ? null : sticker));
+  }
+
+  function handleViewChange(view: ActiveView) {
+    setActiveView(view);
+    setSidebarOpen(false);
   }
 
   const accentColor = THEMES.find((t) => t.name === config.theme)?.color ?? "#4caf7d";
@@ -33,40 +39,55 @@ export default function Home() {
 
       {/* ── Topbar ── */}
       <header
-        className="no-print flex items-center justify-between px-5 py-3 bg-white border-b"
+        className="no-print flex items-center gap-2 px-4 py-2.5 bg-white border-b"
         style={{ borderColor: "var(--border)" }}
       >
+        {/* Hamburger — solo móvil */}
+        <button
+          onClick={() => setSidebarOpen((o) => !o)}
+          className="md:hidden flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors"
+          aria-label="Abrir menú"
+        >
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="currentColor">
+            <rect width="18" height="2" rx="1"/>
+            <rect y="6" width="18" height="2" rx="1"/>
+            <rect y="12" width="18" height="2" rx="1"/>
+          </svg>
+        </button>
+
         {/* Logo */}
-        <div className="flex items-center gap-2">
-          <span className="text-2xl">{config.character}</span>
-          <span className="font-baloo font-extrabold text-lg" style={{ color: accentColor }}>
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <span className="text-xl sm:text-2xl">{config.character}</span>
+          <span className="font-baloo font-extrabold text-base sm:text-lg" style={{ color: accentColor }}>
             Mi Calendario
           </span>
         </div>
 
         {/* Tabs de vista */}
-        <nav className="flex gap-1">
+        <nav className="flex gap-1 mx-auto sm:mx-0">
           {(["month", "year", "week"] as ActiveView[]).map((view) => {
-            const labels = { month: "📅 Mes", year: "🗓️ Año", week: "📋 Semana" };
+            const fullLabels = { month: "📅 Mes", year: "🗓️ Año", week: "📋 Semana" };
+            const shortLabels = { month: "📅", year: "🗓️", week: "📋" };
             const isActive = activeView === view;
             return (
               <button
                 key={view}
-                onClick={() => setActiveView(view)}
-                className="px-4 py-1.5 rounded-xl text-sm font-semibold transition-colors"
+                onClick={() => handleViewChange(view)}
+                className="px-2.5 sm:px-4 py-1.5 rounded-xl text-sm font-semibold transition-colors"
                 style={{
                   background: isActive ? accentColor : "transparent",
                   color: isActive ? "#fff" : "#666",
                 }}
               >
-                {labels[view]}
+                <span className="sm:hidden">{shortLabels[view]}</span>
+                <span className="hidden sm:inline">{fullLabels[view]}</span>
               </button>
             );
           })}
         </nav>
 
-        {/* Acciones */}
-        <div className="flex gap-2">
+        {/* Acciones — solo escritorio */}
+        <div className="hidden md:flex gap-2 ml-auto">
           <button
             onClick={() => setShowPrintPreview(true)}
             className="px-3 py-1.5 rounded-xl text-sm font-semibold border transition-colors hover:bg-gray-50"
@@ -87,11 +108,31 @@ export default function Home() {
       {/* ── Cuerpo ── */}
       <div className="flex flex-1 overflow-hidden">
 
+        {/* Backdrop — cierra sidebar en móvil */}
+        {sidebarOpen && (
+          <div
+            className="fixed inset-0 bg-black/30 z-20 md:hidden"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+
         {/* ── Sidebar ── */}
         <aside
-          className="no-print w-60 flex-shrink-0 bg-white border-r overflow-y-auto p-4 flex flex-col gap-4"
+          className={`no-print fixed inset-y-0 left-0 z-30 md:relative md:inset-auto md:z-auto w-64 md:w-60 flex-shrink-0 bg-white border-r overflow-y-auto p-4 flex flex-col gap-4 transition-transform duration-300 shadow-xl md:shadow-none ${sidebarOpen ? "translate-x-0" : "-translate-x-full"} md:translate-x-0`}
           style={{ borderColor: "var(--border)" }}
         >
+          {/* Cabecera del drawer — solo móvil */}
+          <div className="flex items-center justify-between md:hidden">
+            <span className="font-baloo font-extrabold text-sm" style={{ color: accentColor }}>
+              Opciones
+            </span>
+            <button
+              onClick={() => setSidebarOpen(false)}
+              className="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-gray-100 text-gray-500 transition-colors"
+            >
+              ✕
+            </button>
+          </div>
 
           {/* ── GENERALES ─────────────────── */}
 
@@ -231,7 +272,6 @@ export default function Home() {
 
         {/* ── Área de contenido ── */}
         <main className="flex-1 overflow-auto flex flex-col">
-          {/* Vistas — se montan todas pero solo se muestra la activa */}
           <div className={activeView === "month" ? "flex flex-col flex-1 print-view" : "hidden"}>
             <MonthlyView
               year={year}

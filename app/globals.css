@@ -17,6 +17,24 @@
 .font-baloo  { font-family: var(--font-baloo), sans-serif; }
 .font-nunito { font-family: var(--font-nunito), sans-serif; }
 
+/* ── Responsive: vista anual ── */
+.annual-print-grid {
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+}
+
+@media (min-width: 640px) {
+  .annual-print-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+  }
+}
+
+/* ── Responsive: vista semanal ── */
+.weekly-wrapper {
+  overflow-x: auto;
+}
+
 /* ═══════════════════════════════════════════
    IMPRESIÓN  —  A4 landscape  297×210mm
    Márgenes 10mm → área útil  277×190mm

@@ -79,8 +79,6 @@ export default function AnnualView({
         className="flex-1 annual-print-grid"
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(4, 1fr)",
-          gridTemplateRows: "repeat(3, 1fr)",   // ← reparte espacio en pantalla Y print
           gap: "8px",
           minHeight: 0,                          // ← permite que flex-1 funcione
         }}

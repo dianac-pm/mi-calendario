@@ -20,9 +20,13 @@ export default function NotePopup({
   const [text, setText] = useState(initialNote);
   const popupRef = useRef<HTMLDivElement>(null);
 
-  // Posicionar el popup cerca de la celda clickeada
-  const top = Math.min(anchorRect.bottom + 8, window.innerHeight - 180);
-  const left = Math.min(anchorRect.left, window.innerWidth - 240);
+  // Posicionar el popup cerca de la celda, clamped dentro de la pantalla
+  const popupWidth = 224; // w-56
+  const top = Math.min(anchorRect.bottom + 8, window.innerHeight - 200);
+  const left = Math.min(
+    Math.max(8, anchorRect.left),
+    window.innerWidth - popupWidth - 8
+  );
 
   // Cerrar al hacer clic fuera
   useEffect(() => {

@@ -89,7 +89,7 @@ export default function MonthlyView({
           {DAY_NAMES.map((day) => (
             <div
               key={day}
-              className="py-2 text-center text-xs font-baloo font-extrabold uppercase tracking-wide border-b"
+              className="py-2 text-center text-[10px] sm:text-xs font-baloo font-extrabold uppercase tracking-wide border-b"
               style={{
                 background: fill(accentColor + "20"),
                 color: ink(accentColor),
@@ -112,7 +112,7 @@ export default function MonthlyView({
               return (
                 <div
                   key={idx}
-                  className="min-h-[120px] monthly-grid-cell border-b border-r no-break"
+                  className="min-h-[70px] sm:min-h-[120px] monthly-grid-cell border-b border-r no-break"
                   style={{ background: bwMode ? "transparent" : "#f5f3ef", borderColor: border }}
                 />
               );
@@ -122,7 +122,7 @@ export default function MonthlyView({
               <div
                 key={idx}
                 onClick={(e) => handleCellClick(day, e)}
-                className="min-h-[120px] monthly-grid-cell border-b border-r p-1.5 flex flex-col gap-1 cursor-pointer hover:bg-amber-50 transition-colors no-break"
+                className="min-h-[70px] sm:min-h-[120px] monthly-grid-cell border-b border-r p-1 sm:p-1.5 flex flex-col gap-1 cursor-pointer hover:bg-amber-50 transition-colors no-break"
                 style={{ borderColor: border, background: "#fff" }}
               >
                 {/* Número del día */}
